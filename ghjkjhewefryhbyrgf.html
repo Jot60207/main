@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Shalimar Lotto — Complete Admin Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06231a; --bg2:#073626;
+  --panel:#0b3d2e; --panel2:#0e4a38; --panel3:#083626;
+  --line:#1e6b4f; --line2:#2a7a5c;
+  --gold:#f5c542; --gold-dark:#3a2a00; --gold2:#ffe08a;
+  --text:#f4f8f5; --muted:#b9d6c2; --muted2:#8fb8a0;
+  --danger:#ff6b6b; --danger-bg:#4a1215;
+  --success:#7dff9e; --warn:#ffd76a;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(900px 500px at 15% -5%, #14532d 0%, transparent 55%), var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5}
+a{color:var(--gold)}
+button,input,select{font:inherit}
+button,[role="button"],select,input:not([type="checkbox"]){min-height:44px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 16px 90px}
+@media(min-width:800px){.wrap{padding:22px 22px 90px}}
+
+/* Top bar */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(6,35,26,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:44px;height:44px;border-radius:10px;background:var(--gold);color:var(--gold-dark);display:grid;place-items:center;font-family:Fraunces,serif;font-weight:900;font-size:22px;flex-shrink:0}
+.brand h1{font-size:20px;letter-spacing:.2px}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
+.pill{margin-left:auto;display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--panel3);font-size:12.5px;font-weight:600;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:#888;flex-shrink:0}
+.dot.on{background:var(--success);box-shadow:0 0 0 4px rgba(125,255,158,.15)}
+.dot.off{background:var(--danger)}
+.btn{border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:var(--gold-dark)}
+.btn-green{background:#1e7a4c;color:#fff;border:1px solid #2a9a62}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--line2)}
+.btn-danger{background:#b91c1c;color:#fff}
+.btn-danger-outline{background:transparent;color:#ffb3b3;border:1px solid #7f1d1d}
+.btn-sm{padding:8px 13px;min-height:38px;font-size:13.5px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* Cards */
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+.card h2{font-size:22px;margin-bottom:6px}
+.card h3{font-size:18px;margin-bottom:8px}
+.lead{color:var(--muted);font-size:14px;margin:0 0 14px}
+label.lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 6px}
+.inp{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line2);background:#052e20;color:#fff;font-size:15px}
+.inp:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:700px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.rowflex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rowflex .btn{flex:1;min-width:150px}
+@media(min-width:700px){.rowflex .btn{flex:0 1 auto}}
+.note{font-size:13px;color:var(--muted);line-height:1.6;background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.note b{color:#fff}
+
+/* Login */
+.login-wrap{max-width:460px;margin:28px auto 0}
+.login-wrap .card{padding:24px}
+.dbline{font-size:12px;color:var(--muted2);word-break:break-all;text-align:center;margin-top:12px;line-height:1.5}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+@media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--panel3);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{font-size:24px;display:block;line-height:1;color:#fff}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+.stat .sub{font-size:12px;color:var(--muted2);margin-top:4px;display:block}
+
+/* Auto toggle */
+.switch-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#052e20;border:1px solid var(--line);border-radius:12px;padding:14px}
+.switch{position:relative;display:inline-flex;align-items:center;gap:10px;cursor:pointer;padding:6px 4px;min-height:44px}
+.switch input{width:22px;height:22px;accent-color:#1e7a4c;cursor:pointer}
+.switch strong{font-size:15px}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:16px 0 14px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--panel3);color:var(--muted);padding:11px 16px;border-radius:999px;font-weight:700;cursor:pointer;min-height:44px}
+.tab.active{background:var(--gold);color:var(--gold-dark);border-color:var(--gold)}
+.panel{display:none}
+.panel.active{display:block}
+
+/* Advance slots */
+.slot-row{display:flex;align-items:center;gap:8px;background:#052e20;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.slot-row.changed{border-color:var(--gold)}
+.slot-time{width:82px;font-weight:800;font-size:14px;flex-shrink:0}
+.slot-row input{width:54px;text-align:center;padding:9px 4px;font-size:16px;font-weight:700;border-radius:8px;border:1px solid var(--line2);background:#083626;color:#fff;min-height:44px}
+.slot-row input:focus{outline:2px solid var(--gold)}
+.badge{margin-left:auto;font-size:11px;font-weight:800;padding:5px 9px;border-radius:999px;flex-shrink:0;letter-spacing:.02em}
+.badge.empty{background:#5a3a00;color:var(--warn)}
+.badge.filled{background:#14532d;color:var(--success)}
+.badge.future{background:#1e3a5f;color:#9ec5ff}
+.icon-btn{width:40px;height:40px;min-height:40px;border-radius:8px;border:1px solid #7f1d1d;background:transparent;color:#ffb3b3;cursor:pointer;font-size:16px;flex-shrink:0;display:grid;place-items:center}
+.icon-btn:disabled{opacity:.3}
+
+/* Tables — stacked on mobile */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:14px;vertical-align:middle}
+.tbl th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.tbl-wrap{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#052e20}
+.tbl-scroll{overflow-x:auto}
+@media(max-width:640px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody,.tbl tr,.tbl td{display:block;width:100%}
+  .tbl tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+  .tbl td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:12px}
+  .tbl td::before{content:attr(data-l);color:var(--muted);font-weight:600;font-size:12.5px}
+  .tbl td.act{justify-content:flex-end}
+  .tbl td.act::before{display:none}
+}
+.mini{font-size:12px;color:var(--muted2)}
+.pill2{display:inline-block;padding:3px 8px;border-radius:999px;background:#083626;border:1px solid var(--line);font-size:11.5px;font-weight:700;color:var(--muted)}
+
+/* Status / progress / toast / modal */
+.status{margin-top:10px;font-size:14px;min-height:22px;font-weight:600}
+.status.ok{color:var(--success)} .status.err{color:#ffb3b3} .status.info{color:var(--gold2)}
+.progress{display:none;height:10px;background:#052e20;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:12px 0}
+.progress i{display:block;height:100%;width:0%;background:var(--gold);transition:width .2s}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:18px;z-index:80;background:#fff;color:#06231a;padding:12px 16px;border-radius:999px;font-weight:700;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:.2s;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:90;display:none;align-items:flex-end;justify-content:center;padding:14px}
+@media(min-width:700px){.modal-bg{align-items:center}}
+.modal-bg.open{display:flex}
+.modal{background:var(--panel2);border:1px solid var(--line2);border-radius:16px;padding:20px;width:100%;max-width:480px}
+.modal h3{font-size:20px;margin-bottom:8px}
+.modal p{color:var(--muted);font-size:14px;margin:0 0 16px;line-height:1.6}
+.checkline{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#052e20;margin-bottom:8px;cursor:pointer}
+.checkline input{width:20px;height:20px;margin-top:2px;accent-color:#1e7a4c;flex-shrink:0}
+.checkline span{font-size:14px}
+.sep{height:1px;background:var(--line);margin:18px 0}
+.kbd{font-family:ui-monospace,monospace;font-size:12px;background:#052e20;border:1px solid var(--line);padding:2px 6px;border-radius:6px}
+footer{color:var(--muted2);font-size:12.5px;text-align:center;margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="mark">S</div>
+      <div>
+        <h1>Shalimar Lotto — Admin</h1>
+        <p>Complete control · Advance fill · Lottery + Satta</p>
+      </div>
+    </div>
+    <span class="pill"><span class="dot" id="connDot"></span><span id="connText">Connecting…</span></span>
+    <button class="btn btn-outline btn-sm" id="logoutBtn" style="display:none">Logout</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- LOGIN -->
+  <div id="loginView">
+    <div class="login-wrap">
+      <div class="card">
+        <h2>Admin login</h2>
+        <p class="lead">Sign in with your Firebase admin account. Only this login can see advance-filled (future) results and change data — the public site and Worker only show results whose time has come.</p>
+        <div class="status err" id="loginStatus"></div>
+        <label class="lbl" for="email">Admin email</label>
+        <input class="inp" type="email" id="email" value="shalimarlotto@gmail.com" autocomplete="username" placeholder="admin email">
+        <label class="lbl" for="password">Password</label>
+        <input class="inp" type="password" id="password" autocomplete="current-password" placeholder="Enter password">
+        <div style="height:14px"></div>
+        <button class="btn btn-gold btn-block" id="loginBtn">Login to Admin Panel</button>
+        <p class="note" style="margin-top:14px"><b>Database:</b> shalimar-double (locked rules — admin-only read/write). If login fails with “unauthorized domain”, add this page’s domain in Firebase → Authentication → Settings → Authorized domains.</p>
+        <div class="dbline" id="dbLine">Database: —</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APP -->
+  <div id="appView" style="display:none">
+    <p style="margin:4px 0 12px;color:var(--muted);font-size:14px">Signed in as <b style="color:#fff" id="userEmail">—</b> · All times are IST · Lottery 01–99 (never 00) · Satta 01–99</p>
+
+    <div class="stats">
+      <div class="stat"><span>Today — Lottery</span><b id="statTodayLot">—</b><span class="sub" id="statTodayLotSub">of 49 slots</span></div>
+      <div class="stat"><span>Today — Satta (4 PM)</span><b id="statTodaySatta">—</b><span class="sub">single daily result</span></div>
+      <div class="stat"><span>Total Lottery entries</span><b id="statLotTotal">—</b><span class="sub">all dates in database</span></div>
+      <div class="stat"><span>Total Satta entries</span><b id="statSattaTotal">—</b><span class="sub">all dates in database</span></div>
+    </div>
+
+    <div class="card">
+      <h3>Auto Update (GitHub trigger)</h3>
+      <p class="lead" style="margin-bottom:12px">If you advance-fill every morning, you can keep this OFF — your filled results still show exactly on time. Keep it ON only as a backup: the trigger fills <b style="color:#fff">only empty slots</b> and never overwrites your numbers, but GitHub can be 1–3 minutes late or miss a run.</p>
+      <div class="switch-wrap">
+        <label class="switch"><input type="checkbox" id="autoToggle"><strong id="autoLabel">Loading…</strong></label>
+        <span class="mini" id="autoMeta"></span>
+        <button class="btn btn-outline btn-sm" id="refreshBtn" style="margin-left:auto">↻ Refresh all data</button>
+      </div>
+      <div class="status" id="autoStatus"></div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="advance">📅 Advance Fill</button>
+      <button class="tab" data-tab="lottery">🎲 Lottery Control</button>
+      <button class="tab" data-tab="satta">🪙 Satta Control</button>
+      <button class="tab" data-tab="backfill">🕘 Old Data / Backfill</button>
+      <button class="tab" data-tab="tools">⚙️ Delete &amp; Tools</button>
+    </div>
+
+    <!-- ============ ADVANCE FILL ============ -->
+    <section class="panel active" id="panel-advance">
+      <div class="card">
+        <h2>Advance Fill — Lottery (full day)</h2>
+        <p class="lead">Pick any date — today, tomorrow, or any future/past date. Fill all 49 slots (9:00 AM – 9:00 PM, every 15 min), then Save. Future results stay hidden on the site until their exact slot time.</p>
+        <div class="grid2">
+          <div>
+            <label class="lbl" for="advDate">Date</label>
+            <input class="inp" type="date" id="advDate">
+          </div>
+          <div>
+            <label class="lbl">Quick pick</label>
+            <div class="rowflex">
+              <button class="btn btn-outline btn-sm" data-quick="0">Today</button>
+              <button class="btn btn-outline btn-sm" data-quick="1">Tomorrow</button>
+              <button class="btn btn-outline btn-sm" data-quick="2">Day after</button>
+            </div>
+          </div>
+        </div>
+        <div style="height:12px"></div>
+        <div class="rowflex">
+          <button class="btn btn-green" id="advLoadBtn">Load this day</button>
+          <button class="btn btn-outline" id="advRandomBtn">Fill empty with random</button>
+          <button class="btn btn-outline" id="advRandomAllBtn">Re-random all</button>
+          <button class="btn btn-gold" id="advSaveBtn">Save all</button>
+        </div>
+        <div class="status" id="advStatus"></div>
+        <div class="progress" id="advProgress"><i></i></div>
+        <div id="advSlots" style="margin-top:12px"></div>
+        <div class="rowflex" id="advBottomBar" style="display:none;margin-top:6px">
+          <button class="btn btn-gold" id="advSaveBtn2">Save all</button>
+          <button class="btn btn-danger-outline" id="advDeleteDayBtn">Delete this whole day</button>
+        </div>
+        <p class="note" style="margin-top:14px"><b>How it works:</b> Saving re-uses the existing database key for a slot, so you never create duplicates. Changing an already-filled slot asks for confirmation first. Use the 🗑 on a row to delete just that one slot. The trigger and phone app skip filled slots.</p>
+      </div>
+
+      <div class="card">
+        <h2>Advance Fill — Satta (date range)</h2>
+        <p class="lead">Satta is one result per day at 4 PM. Fill many days ahead at once — each day’s result stays hidden until 4 PM on that day.</p>
+        <div class="grid2">
+          <div><label class="lbl" for="sAdvFrom">From date</label><input class="inp" type="date" id="sAdvFrom"></div>
+          <div><label class="lbl" for="sAdvTo">To date</label><input class="inp" type="date" id="sAdvTo"></div>
+        </div>
+        <div style="height:12px"></div>
+        <div class="rowflex">
+          <button class="btn btn-green" id="sAdvLoadBtn">Load range</button>
+          <button class="btn btn-outline" id="sAdvRandomBtn">Fill empty with random</button>
+          <button class="btn btn-gold" id="sAdvSaveBtn">Save all Satta</button>
+        </div>
+        <div class="status" id="sAdvStatus"></div>
+        <div id="sAdvList" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- ============ LOTTERY CONTROL ============ -->
+    <section class="panel" id="panel-lottery">
+      <div class="card">
+        <h2>Single Lottery Result — Add / Edit / Delete</h2>
+        <p class="lead">Use this for one slot: fixing a wrong number, filling one missed slot, or deleting one slot.</p>
+        <div class="grid3">
+          <div><label class="lbl" for="lotDate">Date</label><input class="inp" type="date" id="lotDate"></div>
+          <div><label class="lbl" for="lotSlot">Time slot</label><select class="inp" id="lotSlot"></select></div>
+          <div><label class="lbl">Current value</label><div class="inp" id="lotCurrent" style="display:flex;align-items:center;color:var(--muted)">— load a slot —</div></div>
+        </div>
+        <div class="grid3">
+          <div><label class="lbl" for="lotA">A (01–99)</label><input class="inp" id="lotA" inputmode="numeric" maxlength="2" placeholder="e.g. 07"></div>
+          <div><label class="lbl" for="lotB">B (01–99)</label><input class="inp" id="lotB" inputmode="numeric" maxlength="2" placeholder="e.g. 42"></div>
+          <div><label class="lbl" for="lotC">C (01–99)</label><input class="inp" id="lotC" inputmode="numeric" maxlength="2" placeholder="e.g. 18"></div>
+        </div>
+        <div style="height:12px"></div>
+        <div class="rowflex">
+          <button class="btn btn-outline" id="lotLoadBtn">Load this slot</button>
+          <button class="btn btn-outline" id="lotRandomBtn">Random</button>
+          <button class="btn btn-gold" id="lotSaveBtn">Save this slot</button>
+          <button class="btn btn-danger-outline" id="lotDeleteBtn">Delete this slot</button>
+        </div>
+        <div class="status" id="lotStatus"></div>
+      </div>
+
+      <div class="card">
+        <h2>Lottery History — by date</h2>
+        <p class="lead">See every slot for a date. Edit loads the slot into the form above; Delete removes only that slot.</p>
+        <div class="grid2">
+          <div><label class="lbl" for="lotHistDate">Date</label><input class="inp" type="date" id="lotHistDate"></div>
+          <div><label class="lbl">&nbsp;</label><button class="btn btn-green btn-block" id="lotHistLoadBtn">Show this date</button></div>
+        </div>
+        <div class="status" id="lotHistStatus"></div>
+        <div class="tbl-wrap" style="margin-top:12px"><div class="tbl-scroll">
+          <table class="tbl"><thead><tr><th>Time</th><th>A \ B \ C</th><th>Source</th><th></th></tr></thead><tbody id="lotHistBody"><tr><td colspan="4" style="color:var(--muted)">Pick a date and press Show.</td></tr></tbody></table>
+        </div></div>
+        <div class="rowflex" style="margin-top:12px">
+          <button class="btn btn-danger-outline" id="lotDeleteDayBtn">Delete this whole day (all 49)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Recent Lottery entries (latest 60)</h3>
+        <div class="tbl-wrap"><div class="tbl-scroll">
+          <table class="tbl"><thead><tr><th>Date</th><th>Time</th><th>A \ B \ C</th><th>Source</th><th></th></tr></thead><tbody id="lotRecentBody"><tr><td colspan="5" style="color:var(--muted)">Loading…</td></tr></tbody></table>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ============ SATTA CONTROL ============ -->
+    <section class="panel" id="panel-satta">
+      <div class="card">
+        <h2>Single Satta Result — Add / Edit / Delete</h2>
+        <p class="lead">One result per day, shown at 4 PM. You can set today, any past date, or a future date in advance.</p>
+        <div class="grid2">
+          <div><label class="lbl" for="satDate">Date</label><input class="inp" type="date" id="satDate"></div>
+          <div><label class="lbl" for="satNum">Result (01–99)</label><input class="inp" id="satNum" inputmode="numeric" maxlength="2" placeholder="e.g. 07"></div>
+        </div>
+        <div style="height:12px"></div>
+        <div class="rowflex">
+          <button class="btn btn-outline" id="satLoadBtn">Load this date</button>
+          <button class="btn btn-outline" id="satRandomBtn">Random</button>
+          <button class="btn btn-gold" id="satSaveBtn">Save Satta</button>
+          <button class="btn btn-danger-outline" id="satDeleteBtn">Delete this date</button>
+        </div>
+        <div class="status" id="satStatus"></div>
+      </div>
+
+      <div class="card">
+        <h2>Satta History</h2>
+        <p class="lead">All Satta results, newest first. Edit loads the date into the form above.</p>
+        <div class="grid2">
+          <div><label class="lbl" for="satMonth">Filter by month</label><input class="inp" type="month" id="satMonth"></div>
+          <div><label class="lbl">&nbsp;</label><button class="btn btn-outline btn-block" id="satClearMonthBtn">Show all months</button></div>
+        </div>
+        <div class="tbl-wrap" style="margin-top:12px"><div class="tbl-scroll">
+          <table class="tbl"><thead><tr><th>Date</th><th>Result</th><th></th></tr></thead><tbody id="satHistBody"><tr><td colspan="3" style="color:var(--muted)">Loading…</td></tr></tbody></table>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ============ BACKFILL ============ -->
+    <section class="panel" id="panel-backfill">
+      <div class="card">
+        <h2>Old Data Fill — Backfill missing draws</h2>
+        <p class="lead">Fills <b style="color:#fff">only the missing</b> slots with random 01–99 numbers between two dates. Existing results are never touched. Use it to repair old gaps or build old history.</p>
+        <div class="grid2">
+          <div><label class="lbl" for="bfFrom">From date</label><input class="inp" type="date" id="bfFrom"></div>
+          <div><label class="lbl" for="bfTo">To date</label><input class="inp" type="date" id="bfTo"></div>
+        </div>
+        <label class="checkline" style="margin-top:14px"><input type="checkbox" id="bfLot" checked><span><b>Lottery</b> — all missing 15-min slots, 9 AM–9 PM (skips future slots today)</span></label>
+        <label class="checkline"><input type="checkbox" id="bfSat" checked><span><b>Satta</b> — one per missing day (today only after 4 PM)</span></label>
+        <div style="height:8px"></div>
+        <button class="btn btn-gold btn-block" id="bfBtn">Backfill missing draws in this range</button>
+        <div class="progress" id="bfProgress"><i></i></div>
+        <div class="status" id="bfStatus"></div>
+        <p class="note" style="margin-top:12px"><b>Want one specific old day filled completely?</b> Go to Advance Fill, pick that past date, use “Fill empty with random”, then Save — same result, with a full preview before saving.</p>
+      </div>
+    </section>
+
+    <!-- ============ TOOLS ============ -->
+    <section class="panel" id="panel-tools">
+      <div class="card">
+        <h2>Delete by Date Range</h2>
+        <p class="lead">Permanently deletes results inside a date range. This cannot be undone — you will be asked twice.</p>
+        <div class="grid2">
+          <div><label class="lbl" for="delFrom">From date</label><input class="inp" type="date" id="delFrom"></div>
+          <div><label class="lbl" for="delTo">To date</label><input class="inp" type="date" id="delTo"></div>
+        </div>
+        <div style="height:12px"></div>
+        <div class="rowflex">
+          <button class="btn btn-danger-outline" id="delRangeLotBtn">Delete Lottery in range</button>
+          <button class="btn btn-danger-outline" id="delRangeSatBtn">Delete Satta in range</button>
+          <button class="btn btn-danger" id="delRangeBothBtn">Delete Both in range</button>
+        </div>
+        <div class="status" id="delStatus"></div>
+      </div>
+
+      <div class="card">
+        <h2>Prune Old Data</h2>
+        <p class="lead">Delete everything <b style="color:#fff">before</b> a cutoff date (Lottery + Satta). Default cutoff is 1 year ago.</p>
+        <div class="grid2">
+          <div><label class="lbl" for="pruneDate">Delete everything before</label><input class="inp" type="date" id="pruneDate"></div>
+          <div><label class="lbl">&nbsp;</label><button class="btn btn-danger btn-block" id="pruneBtn">Prune old data</button></div>
+        </div>
+        <div class="progress" id="pruneProgress"><i></i></div>
+        <div class="status" id="pruneStatus"></div>
+      </div>
+
+      <div class="card">
+        <h3>About this panel</h3>
+        <p class="note">
+          <b>Connected database:</b> <span class="kbd" id="dbUrlBox">—</span><br><br>
+          <b>Visibility rule:</b> the public site reads only through the Worker, which hides any entry whose slot time has not come yet. Advance-filled results are safe in the database — only this admin login can read them early.<br><br>
+          <b>Number rule:</b> Lottery A/B/C and Satta are always 01–99. 00 is rejected everywhere in this panel.<br><br>
+          <b>Duplicate rule:</b> every save first checks by exact slot time (<span class="kbd">dateISO</span>) and re-uses the existing key, so the same slot never appears twice.
+        </p>
+      </div>
+    </section>
+
+    <footer>Shalimar Lotto · Complete Admin Panel v1 · Lottery 9 AM–9 PM every 15 min (49/day) · Satta daily 4 PM<br>Keep your admin password and Database Secret private — anyone with them can see future results.</footer>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3 id="modalTitle">Confirm</h3>
+    <p id="modalMsg"></p>
+    <div class="rowflex">
+      <button class="btn btn-outline" id="modalCancel">Cancel</button>
+      <button class="btn btn-danger" id="modalOk">Yes, continue</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/12.2.1/firebase-database-compat.js"></script>
+<script>
+(function(){
+"use strict";
+var firebaseConfig = {
+  apiKey: "AIzaSyDI3rI4GGSOhZ2VI7ejz7F0TRT0i65YGNw",
+  authDomain: "shalimar-double.firebaseapp.com",
+  databaseURL: "https://shalimar-double-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "shalimar-double",
+  storageBucket: "shalimar-double.firebasestorage.app",
+  messagingSenderId: "711263882646",
+  appId: "1:711263882646:web:e4898a057d4405c17221b7",
+  measurementId: "G-EW72P8Q75X"
+};
+function $(id){ return document.getElementById(id); }
+$('dbLine').textContent='Database: '+firebaseConfig.databaseURL;
+$('dbUrlBox').textContent=firebaseConfig.databaseURL;
+if (typeof firebase === 'undefined') {
+  $('connText').textContent='Could not load Firebase — check internet and reload';
+  $('connDot').className='dot off';
+  var ls=$('loginStatus'); if(ls){ ls.textContent='Firebase library did not load (network blocked or offline). Check your internet connection and reload this page.'; ls.className='status err'; }
+  return;
+}
+firebase.initializeApp(firebaseConfig);
+var auth = firebase.auth();
+var db = firebase.database();
+
+function $(id){ return document.getElementById(id); }
+function pad2(v){ return String(v).padStart(2,'0'); }
+function rand19(){ return Math.floor(Math.random()*99)+1; }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function setStatus(el,msg,cls){ if(!el) return; el.textContent = msg||''; el.className = 'status '+(cls||''); }
+var toastTimer=null;
+function toast(msg){ var t=$('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(function(){t.classList.remove('show');},3200); }
+
+/* ---------- In-page confirm modal (native dialogs are blocked in the app shell) ---------- */
+var modalCb=null;
+function askConfirm(title,msg,okLabel,cb){
+  $('modalTitle').textContent=title; $('modalMsg').textContent=msg;
+  $('modalOk').textContent=okLabel||'Yes, continue'; modalCb=cb;
+  $('modalBg').classList.add('open');
+}
+$('modalCancel').addEventListener('click',function(){ $('modalBg').classList.remove('open'); modalCb=null; });
+$('modalOk').addEventListener('click',function(){ $('modalBg').classList.remove('open'); if(modalCb){ var cb=modalCb; modalCb=null; cb(); } });
+
+/* ---------- IST date helpers ---------- */
+function istTodayStr(offsetDays){
+  var d=new Date(Date.now()+(offsetDays||0)*86400000);
+  return d.toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+}
+function istDateStrOfISO(iso){
+  try{ return new Date(iso).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}); }catch(e){ return ''; }
+}
+function istToUTCISO(y,mo,da,h,mi){
+  var utc=Date.UTC(y,mo-1,da,h,mi,0)-(5*60+30)*60*1000;
+  return new Date(utc).toISOString();
+}
+function keyForISO(iso){ return iso.replace(/\./g,'_').replace(/:/g,'-'); }
+function slotsForDate(dateStr){
+  var p=dateStr.split('-').map(Number), y=p[0],mo=p[1],da=p[2], out=[];
+  for(var h=9;h<=21;h++){ [0,15,30,45].forEach(function(mi){
+    if(h===21&&mi!==0) return;
+    var iso=istToUTCISO(y,mo,da,h,mi);
+    out.push({h:h,mi:mi,label:pad2(h)+':'+pad2(mi),slot:pad2(h)+':'+pad2(mi),dateISO:iso,key:keyForISO(iso)});
+  });}
+  return out;
+}
+function fmt12(h,mi){ var ap=h>=12?'PM':'AM'; var hh=h%12===0?12:h%12; return hh+':'+pad2(mi)+' '+ap; }
+function fmtDateIN(dateStr){
+  try{ var p=dateStr.split('-'); var d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2])); return d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}); }catch(e){ return dateStr; }
+}
+function datesInRange(fromStr,toStr){
+  var out=[], cur=new Date(fromStr+'T00:00:00Z'), end=new Date(toStr+'T00:00:00Z');
+  if(isNaN(cur)||isNaN(end)) return out;
+  while(cur<=end){ out.push(cur.toISOString().slice(0,10)); cur.setUTCDate(cur.getUTCDate()+1); }
+  return out;
+}
+function sattaValue(entry){
+  if(entry==null) return null;
+  if(typeof entry==='object') return entry.result!=null?entry.result:null;
+  return entry;
+}
+function sourceOf(e){
+  if(!e) return '—';
+  if(e.backfilled) return 'backfill';
+  if(e.updated_by) return String(e.updated_by);
+  return 'manual';
+}
+function valid19(n){ return Number.isInteger(n)&&n>=1&&n<=99; }
+
+/* ---------- State / cache ---------- */
+var lotteryCache={};   // key -> entry
+var sattaCache={};     // date -> raw value
+var byISO={};          // dateISO -> {key, entry}
+function rebuildByISO(){
+  byISO={};
+  Object.keys(lotteryCache).forEach(function(k){ var e=lotteryCache[k]; if(e&&e.dateISO) byISO[e.dateISO]={key:k,entry:e}; });
+}
+function fetchAll(){
+  return Promise.all([db.ref('lottery').once('value'), db.ref('satta').once('value')]).then(function(snaps){
+    lotteryCache = snaps[0].val()||{}; sattaCache = snaps[1].val()||{};
+    rebuildByISO(); renderStats(); renderRecent(); renderSattaHistory();
+  });
+}
+
+/* ---------- Connection ---------- */
+$('dbLine').textContent='Database: '+firebaseConfig.databaseURL;
+$('dbUrlBox').textContent=firebaseConfig.databaseURL;
+db.ref('.info/connected').on('value',function(s){
+  var on=s.val()===true;
+  $('connDot').className='dot '+(on?'on':'off');
+  $('connText').textContent=on?'Connected · shalimar-double':'Offline — check internet';
+});
+
+/* ---------- Auth ---------- */
+$('loginBtn').addEventListener('click',doLogin);
+$('password').addEventListener('keydown',function(e){ if(e.key==='Enter') doLogin(); });
+function doLogin(){
+  var email=$('email').value.trim(), pw=$('password').value;
+  setStatus($('loginStatus'),'','');
+  if(!email||!pw){ setStatus($('loginStatus'),'Enter both email and password.','err'); return; }
+  $('loginBtn').disabled=true; $('loginBtn').textContent='Signing in…';
+  auth.signInWithEmailAndPassword(email,pw).then(function(){
+    $('password').value='';
+  }).catch(function(err){
+    var fixes={
+      'auth/operation-not-allowed':'Email/Password sign-in is OFF. Enable it in Firebase → Authentication → Sign-in method.',
+      'auth/invalid-credential':'Wrong email or password, or no admin user exists yet. Check the email, or reset/create the user in Firebase → Authentication → Users.',
+      'auth/user-not-found':'No admin user with this email exists. Create it in Firebase → Authentication → Users.',
+      'auth/wrong-password':'Wrong password. Reset it in Firebase → Authentication → Users.',
+      'auth/too-many-requests':'Too many wrong tries — wait 10–15 minutes, then try once with the correct password.',
+      'auth/network-request-failed':'No connection to Firebase. Check internet and open this page over https.',
+      'auth/unauthorized-domain':'This domain is not allowed for login. Add it in Firebase → Authentication → Settings → Authorized domains.'
+    };
+    setStatus($('loginStatus'),'Login failed. '+(fixes[err.code]||(err.message+' ('+err.code+')')),'err');
+  }).finally(function(){ $('loginBtn').disabled=false; $('loginBtn').textContent='Login to Admin Panel'; });
+}
+$('logoutBtn').addEventListener('click',function(){ auth.signOut(); });
+
+auth.onAuthStateChanged(function(user){
+  if(user){
+    $('loginView').style.display='none'; $('appView').style.display='block'; $('logoutBtn').style.display='inline-flex';
+    $('userEmail').textContent=user.email||'';
+    initDates(); loadAuto(); fetchAll().catch(function(e){ toast('Could not load data: '+e.message); });
+    loadAdvanceDay(); loadLotHist(); 
+  }else{
+    $('loginView').style.display='block'; $('appView').style.display='none'; $('logoutBtn').style.display='none';
+  }
+});
+
+/* ---------- Tabs ---------- */
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+    document.querySelectorAll('.panel').forEach(function(x){x.classList.remove('active');});
+    t.classList.add('active'); $('panel-'+t.getAttribute('data-tab')).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+function goTab(name){
+  document.querySelectorAll('.tab').forEach(function(x){ x.classList.toggle('active', x.getAttribute('data-tab')===name); });
+  document.querySelectorAll('.panel').forEach(function(x){ x.classList.remove('active'); });
+  $('panel-'+name).classList.add('active');
+}
+
+/* ---------- Dates init ---------- */
+function initDates(){
+  var today=istTodayStr(0);
+  if(!$('advDate').value) $('advDate').value=today;
+  if(!$('lotDate').value) $('lotDate').value=today;
+  if(!$('lotHistDate').value) $('lotHistDate').value=today;
+  if(!$('satDate').value) $('satDate').value=today;
+  if(!$('sAdvFrom').value) $('sAdvFrom').value=today;
+  if(!$('sAdvTo').value) $('sAdvTo').value=istTodayStr(6);
+  if(!$('bfFrom').value) $('bfFrom').value=istTodayStr(-30);
+  if(!$('bfTo').value) $('bfTo').value=today;
+  if(!$('delFrom').value) $('delFrom').value=today;
+  if(!$('delTo').value) $('delTo').value=today;
+  if(!$('pruneDate').value){ var d=new Date(); d.setFullYear(d.getFullYear()-1); $('pruneDate').value=d.toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}); }
+  var sel=$('lotSlot'); sel.innerHTML='';
+  slotsForDate(today).forEach(function(s){ var o=document.createElement('option'); o.value=s.slot; o.textContent=fmt12(s.h,s.mi)+' ('+s.slot+')'; sel.appendChild(o); });
+  // default slot: next slot today
+  var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  var mins=now.getHours()*60+now.getMinutes(); var pick=slotsForDate(today)[0];
+  slotsForDate(today).forEach(function(s){ if(s.h*60+s.mi<=mins) pick=s; });
+  sel.value=pick.slot; loadSingleLot();
+}
+document.querySelectorAll('[data-quick]').forEach(function(b){
+  b.addEventListener('click',function(){ $('advDate').value=istTodayStr(+b.getAttribute('data-quick')); loadAdvanceDay(); });
+});
+
+/* ---------- Stats ---------- */
+function renderStats(){
+  var today=istTodayStr(0);
+  var filled=slotsForDate(today).filter(function(s){ return !!byISO[s.dateISO]; }).length;
+  $('statTodayLot').textContent=filled+' / 49';
+  $('statTodayLotSub').textContent=filled===49?'Full day filled ✓':(49-filled)+' slots still empty';
+  var sv=sattaValue(sattaCache[today]);
+  $('statTodaySatta').textContent=(sv==null||sv==='')?'Not set':pad2(+sv);
+  $('statLotTotal').textContent=Object.keys(lotteryCache).length;
+  $('statSattaTotal').textContent=Object.keys(sattaCache).length;
+}
+
+/* ---------- Auto update ---------- */
+var autoEnabled=true;
+function loadAuto(){
+  db.ref('settings/autoUpdate').once('value').then(function(s){
+    var v=s.val(); autoEnabled=!(v&&v.enabled===false); paintAuto(v);
+  }).catch(function(){ paintAuto(null); });
+}
+function paintAuto(v){
+  $('autoToggle').checked=autoEnabled;
+  $('autoLabel').textContent=autoEnabled?'Auto Update is ON':'Auto Update is OFF';
+  $('autoMeta').textContent=v&&v.updated?('Last changed: '+new Date(v.updated).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})+' by '+(v.updated_by||'admin')):'';
+}
+$('autoToggle').addEventListener('change',function(){
+  var next=$('autoToggle').checked; var user=auth.currentUser; if(!user) return;
+  db.ref('settings/autoUpdate').set({enabled:next,updated:new Date().toISOString(),updated_by:user.email||'admin'}).then(function(){
+    autoEnabled=next; paintAuto({enabled:next,updated:new Date().toISOString(),updated_by:user.email});
+    setStatus($('autoStatus'), next?'Auto Update ON — trigger will fill only empty slots (can be late).':'Auto Update OFF — only your advance/manual fills will show.','ok');
+    toast(next?'Auto Update ON':'Auto Update OFF');
+  }).catch(function(e){ $('autoToggle').checked=autoEnabled; setStatus($('autoStatus'),'Could not save: '+e.message,'err'); });
+});
+$('refreshBtn').addEventListener('click',function(){ fetchAll().then(function(){ loadAdvanceDay(); loadLotHist(); toast('Data refreshed'); }); });
+
+/* ================================================================
+   ADVANCE FILL — LOTTERY
+================================================================ */
+var advSlots=[];
+function loadAdvanceDay(){
+  var dateStr=$('advDate').value; if(!dateStr){ setStatus($('advStatus'),'Pick a date first.','err'); return; }
+  advSlots=slotsForDate(dateStr); renderAdvSlots();
+  var filled=advSlots.filter(function(s){return !!byISO[s.dateISO];}).length;
+  setStatus($('advStatus'), fmtDateIN(dateStr)+': '+filled+' of 49 filled, '+(49-filled)+' empty.', filled===49?'ok':'info');
+}
+function renderAdvSlots(){
+  var wrap=$('advSlots'); wrap.innerHTML='';
+  var nowISO=new Date().toISOString();
+  advSlots.forEach(function(s,i){
+    var ex=byISO[s.dateISO];
+    var row=document.createElement('div'); row.className='slot-row'; row.setAttribute('data-idx',i);
+    var badge=ex?'<span class="badge filled">Filled</span>':(s.dateISO>nowISO?'<span class="badge future">Future · Empty</span>':'<span class="badge empty">Empty</span>');
+    row.innerHTML='<span class="slot-time">'+esc(fmt12(s.h,s.mi))+'</span>'
+      +'<input data-f="A" inputmode="numeric" maxlength="2" placeholder="--" value="'+(ex?pad2(ex.entry.A):'')+'" aria-label="A for '+esc(s.slot)+'">'
+      +'<input data-f="B" inputmode="numeric" maxlength="2" placeholder="--" value="'+(ex?pad2(ex.entry.B):'')+'" aria-label="B for '+esc(s.slot)+'">'
+      +'<input data-f="C" inputmode="numeric" maxlength="2" placeholder="--" value="'+(ex?pad2(ex.entry.C):'')+'" aria-label="C for '+esc(s.slot)+'">'
+      +badge
+      +'<button class="icon-btn" data-del="'+i+'" title="Delete this slot" '+(ex?'':'disabled')+'>🗑</button>';
+    row.querySelectorAll('input').forEach(function(inp){
+      inp.addEventListener('input',function(){
+        inp.value=inp.value.replace(/\D/g,'').slice(0,2);
+        var cur=['A','B','C'].map(function(f){return row.querySelector('[data-f="'+f+'"]').value;});
+        var changed=!ex||cur.join(',')!==[pad2(ex.entry.A),pad2(ex.entry.B),pad2(ex.entry.C)].join(',');
+        row.classList.toggle('changed',changed&&cur.some(function(v){return v!=='';}));
+      });
+    });
+    var del=row.querySelector('[data-del]');
+    del.addEventListener('click',function(){
+      var cur=byISO[s.dateISO]; if(!cur) return;
+      askConfirm('Delete this slot?','Delete '+fmt12(s.h,s.mi)+' on '+fmtDateIN($('advDate').value)+' ('+(cur.entry.A)+' \\ '+(cur.entry.B)+' \\ '+(cur.entry.C)+')? The site will show no result for this slot.','Delete slot',function(){
+        db.ref('lottery/'+cur.key).remove().then(function(){
+          delete lotteryCache[cur.key]; rebuildByISO(); renderAdvSlots(); renderStats(); renderRecent(); loadLotHist();
+          setStatus($('advStatus'),'Slot '+s.slot+' deleted.','ok'); toast('Slot deleted');
+        }).catch(function(e){ setStatus($('advStatus'),'Delete failed: '+e.message,'err'); });
+      });
+    });
+    wrap.appendChild(row);
+  });
+  $('advBottomBar').style.display=advSlots.length?'flex':'none';
+}
+$('advLoadBtn').addEventListener('click',function(){ fetchAll().then(loadAdvanceDay); });
+$('advDate').addEventListener('change',loadAdvanceDay);
+$('advRandomBtn').addEventListener('click',function(){
+  if(!advSlots.length){ setStatus($('advStatus'),'Load a day first.','err'); return; }
+  var n=0;
+  document.querySelectorAll('#advSlots .slot-row').forEach(function(row){
+    var s=advSlots[+row.getAttribute('data-idx')]; if(byISO[s.dateISO]) return;
+    ['A','B','C'].forEach(function(f){ row.querySelector('[data-f="'+f+'"]').value=pad2(rand19()); });
+    row.classList.add('changed'); n++;
+  });
+  setStatus($('advStatus'), n+' empty slot(s) filled with random numbers. Press Save all to store them.','info');
+});
+$('advRandomAllBtn').addEventListener('click',function(){
+  if(!advSlots.length) return;
+  askConfirm('Re-random ALL slots?','This replaces the numbers in every box on this day — including already-saved ones — with new random numbers. Nothing is saved until you press Save all.','Fill all random',function(){
+    document.querySelectorAll('#advSlots .slot-row').forEach(function(row){
+      ['A','B','C'].forEach(function(f){ row.querySelector('[data-f="'+f+'"]').value=pad2(rand19()); });
+      row.classList.add('changed');
+    });
+    setStatus($('advStatus'),'All 49 slots re-randomised in the form. Press Save all to store them.','info');
+  });
+});
+function saveAdvance(){
+  if(!advSlots.length){ setStatus($('advStatus'),'Load a day first.','err'); return; }
+  var toWrite=[],overwrites=[],bad=[];
+  document.querySelectorAll('#advSlots .slot-row').forEach(function(row){
+    var s=advSlots[+row.getAttribute('data-idx')]; var vals={},complete=true;
+    ['A','B','C'].forEach(function(f){
+      var v=row.querySelector('[data-f="'+f+'"]').value.trim();
+      if(v===''){ complete=false; return; }
+      var n=Number(v); if(!valid19(n)){ bad.push(s.label); complete=false; return; }
+      vals[f]=n;
+    });
+    if(!complete) return;
+    var ex=byISO[s.dateISO];
+    if(ex&&(vals.A!==+ex.entry.A||vals.B!==+ex.entry.B||vals.C!==+ex.entry.C)) overwrites.push(s.label);
+    if(ex&&vals.A===+ex.entry.A&&vals.B===+ex.entry.B&&vals.C===+ex.entry.C) return;
+    toWrite.push({slot:s,vals:vals,key:ex?ex.key:s.key});
+  });
+  if(bad.length){ setStatus($('advStatus'),'Fix these slots first (01–99 only): '+Array.from(new Set(bad)).join(', '),'err'); return; }
+  if(!toWrite.length){ setStatus($('advStatus'),'Nothing new to save.','info'); return; }
+  var doSave=function(){
+    setStatus($('advStatus'),'Saving '+toWrite.length+' slot(s)…','info');
+    var user=auth.currentUser;
+    Promise.all(toWrite.map(function(w){
+      var entry={A:w.vals.A,B:w.vals.B,C:w.vals.C,dateISO:w.slot.dateISO,slot:w.slot.slot,updated:new Date().toISOString(),updated_by:'advance-fill'};
+      lotteryCache[w.key]=entry;
+      return db.ref('lottery/'+w.key).set(entry);
+    })).then(function(){
+      rebuildByISO(); renderAdvSlots(); renderStats(); renderRecent();
+      setStatus($('advStatus'),'Saved '+toWrite.length+' slot(s) for '+fmtDateIN($('advDate').value)+'. Each will appear on the site exactly at its time.','ok');
+      toast('Saved '+toWrite.length+' slots');
+    }).catch(function(e){ setStatus($('advStatus'),'Save failed: '+e.message,'err'); });
+  };
+  if(overwrites.length){
+    askConfirm('Overwrite filled slots?','You are changing '+overwrites.length+' already-filled slot(s): '+overwrites.join(', ')+'. Continue?', 'Save anyway', doSave);
+  } else doSave();
+}
+$('advSaveBtn').addEventListener('click',saveAdvance);
+$('advSaveBtn2').addEventListener('click',saveAdvance);
+$('advDeleteDayBtn').addEventListener('click',function(){
+  var dateStr=$('advDate').value; if(!dateStr) return;
+  var keys=advSlots.map(function(s){return byISO[s.dateISO];}).filter(Boolean);
+  if(!keys.length){ setStatus($('advStatus'),'This day has no saved results to delete.','info'); return; }
+  askConfirm('Delete this whole day?','Delete ALL '+keys.length+' saved lottery result(s) for '+fmtDateIN(dateStr)+'? This cannot be undone.','Delete whole day',function(){
+    Promise.all(keys.map(function(x){ return db.ref('lottery/'+x.key).remove().then(function(){ delete lotteryCache[x.key]; }); }))
+    .then(function(){ rebuildByISO(); renderAdvSlots(); renderStats(); renderRecent(); setStatus($('advStatus'),'Day deleted ('+keys.length+' slots).','ok'); toast('Day deleted'); })
+    .catch(function(e){ setStatus($('advStatus'),'Delete failed: '+e.message,'err'); });
+  });
+});
+
+/* ================================================================
+   ADVANCE FILL — SATTA RANGE
+================================================================ */
+var sAdvDates=[];
+function loadSattaRange(){
+  var from=$('sAdvFrom').value,to=$('sAdvTo').value;
+  if(!from||!to||from>to){ setStatus($('sAdvStatus'),'Pick a valid From → To range.','err'); return; }
+  sAdvDates=datesInRange(from,to);
+  if(sAdvDates.length>62){ setStatus($('sAdvStatus'),'Range is too long — pick 62 days or less.','err'); sAdvDates=[]; return; }
+  var wrap=$('sAdvList'); wrap.innerHTML='';
+  sAdvDates.forEach(function(d){
+    var cur=sattaValue(sattaCache[d]);
+    var row=document.createElement('div'); row.className='slot-row'; row.setAttribute('data-date',d);
+    row.innerHTML='<span class="slot-time" style="width:118px">'+esc(fmtDateIN(d))+'</span>'
+      +'<input data-s="1" inputmode="numeric" maxlength="2" placeholder="--" value="'+(cur==null||cur===''?'':pad2(+cur))+'" aria-label="Satta for '+esc(d)+'">'
+      +(cur==null||cur===''?'<span class="badge empty">Empty</span>':'<span class="badge filled">Filled</span>')
+      +'<button class="icon-btn" data-sdel="'+esc(d)+'" title="Delete this date" '+((cur==null||cur==='')?'disabled':'')+'>🗑</button>';
+    row.querySelector('input').addEventListener('input',function(e){ e.target.value=e.target.value.replace(/\D/g,'').slice(0,2); row.classList.add('changed'); });
+    row.querySelector('[data-sdel]').addEventListener('click',function(){
+      askConfirm('Delete Satta?','Delete the Satta result for '+fmtDateIN(d)+'?','Delete',function(){
+        db.ref('satta/'+d).remove().then(function(){ delete sattaCache[d]; loadSattaRange(); renderStats(); renderSattaHistory(); toast('Satta deleted'); });
+      });
+    });
+    wrap.appendChild(row);
+  });
+  var filled=sAdvDates.filter(function(d){ var v=sattaValue(sattaCache[d]); return v!=null&&v!==''; }).length;
+  setStatus($('sAdvStatus'), sAdvDates.length+' day(s): '+filled+' filled, '+(sAdvDates.length-filled)+' empty.','info');
+}
+$('sAdvLoadBtn').addEventListener('click',function(){ fetchAll().then(loadSattaRange); });
+$('sAdvRandomBtn').addEventListener('click',function(){
+  if(!sAdvDates.length){ setStatus($('sAdvStatus'),'Load a range first.','err'); return; }
+  var n=0;
+  document.querySelectorAll('#sAdvList .slot-row').forEach(function(row){
+    var d=row.getAttribute('data-date'); var v=sattaValue(sattaCache[d]); if(v!=null&&v!=='') return;
+    row.querySelector('input').value=pad2(rand19()); row.classList.add('changed'); n++;
+  });
+  setStatus($('sAdvStatus'), n+' empty day(s) filled with random numbers. Press Save all Satta.','info');
+});
+$('sAdvSaveBtn').addEventListener('click',function(){
+  if(!sAdvDates.length){ setStatus($('sAdvStatus'),'Load a range first.','err'); return; }
+  var writes=[],over=[],bad=[];
+  document.querySelectorAll('#sAdvList .slot-row').forEach(function(row){
+    var d=row.getAttribute('data-date'); var v=row.querySelector('input').value.trim(); if(v==='') return;
+    var n=Number(v); if(!valid19(n)){ bad.push(d); return; }
+    var cur=sattaValue(sattaCache[d]);
+    if(cur!=null&&cur!==''&&+cur===n) return;
+    if(cur!=null&&cur!=='') over.push(d);
+    writes.push({date:d,val:pad2(n)});
+  });
+  if(bad.length){ setStatus($('sAdvStatus'),'Fix these dates (01–99 only): '+bad.join(', '),'err'); return; }
+  if(!writes.length){ setStatus($('sAdvStatus'),'Nothing new to save.','info'); return; }
+  var doSave=function(){
+    Promise.all(writes.map(function(w){ sattaCache[w.date]=w.val; return db.ref('satta/'+w.date).set(w.val); }))
+    .then(function(){ loadSattaRange(); renderStats(); renderSattaHistory(); setStatus($('sAdvStatus'),'Saved '+writes.length+' Satta result(s). Each shows at 4 PM on its day.','ok'); toast('Satta saved'); })
+    .catch(function(e){ setStatus($('sAdvStatus'),'Save failed: '+e.message,'err'); });
+  };
+  if(over.length) askConfirm('Overwrite Satta?','You are changing '+over.length+' already-filled day(s): '+over.map(fmtDateIN).join(', ')+'. Continue?','Save anyway',doSave);
+  else doSave();
+});
+
+/* ================================================================
+   LOTTERY — SINGLE SLOT + HISTORY
+================================================================ */
+function slotObjFor(dateStr,slotStr){
+  return slotsForDate(dateStr).filter(function(s){return s.slot===slotStr;})[0]||null;
+}
+function loadSingleLot(){
+  var d=$('lotDate').value, sl=$('lotSlot').value; if(!d||!sl){ return; }
+  var s=slotObjFor(d,sl); if(!s) return;
+  var ex=byISO[s.dateISO];
+  if(ex){ $('lotA').value=pad2(ex.entry.A); $('lotB').value=pad2(ex.entry.B); $('lotC').value=pad2(ex.entry.C);
+    $('lotCurrent').textContent=pad2(ex.entry.A)+' \\ '+pad2(ex.entry.B)+' \\ '+pad2(ex.entry.C)+' · '+sourceOf(ex.entry);
+    $('lotCurrent').style.color='#fff';
+  } else { $('lotA').value=''; $('lotB').value=''; $('lotC').value=''; $('lotCurrent').textContent='Empty — no result saved yet'; $('lotCurrent').style.color='var(--muted)'; }
+  setStatus($('lotStatus'),'','');
+}
+$('lotLoadBtn').addEventListener('click',function(){ fetchAll().then(loadSingleLot); });
+$('lotDate').addEventListener('change',loadSingleLot);
+$('lotSlot').addEventListener('change',loadSingleLot);
+$('lotRandomBtn').addEventListener('click',function(){ $('lotA').value=pad2(rand19()); $('lotB').value=pad2(rand19()); $('lotC').value=pad2(rand19()); });
+['lotA','lotB','lotC'].forEach(function(id){ $(id).addEventListener('input',function(e){ e.target.value=e.target.value.replace(/\D/g,'').slice(0,2); }); });
+$('lotSaveBtn').addEventListener('click',function(){
+  var d=$('lotDate').value, sl=$('lotSlot').value; var s=slotObjFor(d,sl); if(!s){ setStatus($('lotStatus'),'Pick date and slot.','err'); return; }
+  var A=Number($('lotA').value),B=Number($('lotB').value),C=Number($('lotC').value);
+  if(![A,B,C].every(valid19)){ setStatus($('lotStatus'),'A, B and C must all be 01–99.','err'); return; }
+  var ex=byISO[s.dateISO]; var key=ex?ex.key:s.key;
+  var entry={A:A,B:B,C:C,dateISO:s.dateISO,slot:s.slot,updated:new Date().toISOString(),updated_by:'admin'};
+  db.ref('lottery/'+key).set(entry).then(function(){
+    lotteryCache[key]=entry; rebuildByISO(); loadSingleLot(); renderStats(); renderRecent(); loadLotHist();
+    if($('advDate').value===d) renderAdvSlots();
+    setStatus($('lotStatus'),'Saved '+fmtDateIN(d)+' '+fmt12(s.h,s.mi)+' → '+pad2(A)+' \\ '+pad2(B)+' \\ '+pad2(C),'ok'); toast('Lottery slot saved');
+  }).catch(function(e){ setStatus($('lotStatus'),'Save failed: '+e.message,'err'); });
+});
+$('lotDeleteBtn').addEventListener('click',function(){
+  var d=$('lotDate').value, sl=$('lotSlot').value; var s=slotObjFor(d,sl); if(!s) return;
+  var ex=byISO[s.dateISO]; if(!ex){ setStatus($('lotStatus'),'This slot is already empty.','info'); return; }
+  askConfirm('Delete this slot?','Delete '+fmtDateIN(d)+' '+fmt12(s.h,s.mi)+' ('+ex.entry.A+' \\ '+ex.entry.B+' \\ '+ex.entry.C+')?','Delete slot',function(){
+    db.ref('lottery/'+ex.key).remove().then(function(){
+      delete lotteryCache[ex.key]; rebuildByISO(); loadSingleLot(); renderStats(); renderRecent(); loadLotHist();
+      setStatus($('lotStatus'),'Slot deleted.','ok'); toast('Slot deleted');
+    }).catch(function(e){ setStatus($('lotStatus'),'Delete failed: '+e.message,'err'); });
+  });
+});
+
+function loadLotHist(){
+  var d=$('lotHistDate').value; var body=$('lotHistBody'); if(!d){ return; }
+  var slots=slotsForDate(d);
+  var rows=slots.map(function(s){ return {s:s,ex:byISO[s.dateISO]}; }).filter(function(r){ return !!r.ex; });
+  if(!rows.length){ body.innerHTML='<tr><td colspan="4" style="color:var(--muted)">No results saved for this date yet.</td></tr>'; setStatus($('lotHistStatus'),fmtDateIN(d)+': 0 of 49 filled.','info'); return; }
+  body.innerHTML='';
+  rows.forEach(function(r){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td data-l="Time"><b>'+esc(fmt12(r.s.h,r.s.mi))+'</b></td>'
+      +'<td data-l="Result"><b>'+pad2(r.ex.entry.A)+' \\ '+pad2(r.ex.entry.B)+' \\ '+pad2(r.ex.entry.C)+'</b></td>'
+      +'<td data-l="Source"><span class="pill2">'+esc(sourceOf(r.ex.entry))+'</span></td>'
+      +'<td class="act"><button class="btn btn-outline btn-sm" data-edit="1">Edit</button> <button class="btn btn-danger-outline btn-sm" data-del="1">Delete</button></td>';
+    tr.querySelector('[data-edit]').addEventListener('click',function(){
+      $('lotDate').value=d; $('lotSlot').value=r.s.slot; loadSingleLot(); goTab('lottery');
+      window.scrollTo({top:0,behavior:'smooth'}); toast('Loaded into the form above — edit and Save');
+    });
+    tr.querySelector('[data-del]').addEventListener('click',function(){
+      askConfirm('Delete this slot?','Delete '+fmtDateIN(d)+' '+fmt12(r.s.h,r.s.mi)+'?','Delete slot',function(){
+        db.ref('lottery/'+r.ex.key).remove().then(function(){ delete lotteryCache[r.ex.key]; rebuildByISO(); loadLotHist(); renderStats(); renderRecent(); toast('Slot deleted'); });
+      });
+    });
+    body.appendChild(tr);
+  });
+  setStatus($('lotHistStatus'), fmtDateIN(d)+': '+rows.length+' of 49 filled.','ok');
+}
+$('lotHistLoadBtn').addEventListener('click',function(){ fetchAll().then(loadLotHist); });
+$('lotHistDate').addEventListener('change',loadLotHist);
+$('lotDeleteDayBtn').addEventListener('click',function(){
+  var d=$('lotHistDate').value; if(!d) return;
+  var keys=slotsForDate(d).map(function(s){return byISO[s.dateISO];}).filter(Boolean);
+  if(!keys.length){ setStatus($('lotHistStatus'),'Nothing saved for this date.','info'); return; }
+  askConfirm('Delete this whole day?','Delete ALL '+keys.length+' lottery result(s) for '+fmtDateIN(d)+'? This cannot be undone.','Delete whole day',function(){
+    Promise.all(keys.map(function(x){ return db.ref('lottery/'+x.key).remove().then(function(){ delete lotteryCache[x.key]; }); }))
+    .then(function(){ rebuildByISO(); loadLotHist(); renderStats(); renderRecent(); toast('Day deleted'); });
+  });
+});
+
+function renderRecent(){
+  var body=$('lotRecentBody'); if(!body) return;
+  var entries=Object.keys(lotteryCache).map(function(k){ return {key:k,entry:lotteryCache[k]}; })
+    .filter(function(x){ return x.entry&&x.entry.dateISO; })
+    .sort(function(a,b){ return b.entry.dateISO.localeCompare(a.entry.dateISO); }).slice(0,60);
+  if(!entries.length){ body.innerHTML='<tr><td colspan="5" style="color:var(--muted)">No lottery data yet.</td></tr>'; return; }
+  body.innerHTML='';
+  entries.forEach(function(x){
+    var d=istDateStrOfISO(x.entry.dateISO);
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td data-l="Date">'+esc(fmtDateIN(d))+'</td><td data-l="Time">'+esc(x.entry.slot||'')+'</td>'
+      +'<td data-l="Result"><b>'+pad2(x.entry.A)+' \\ '+pad2(x.entry.B)+' \\ '+pad2(x.entry.C)+'</b></td>'
+      +'<td data-l="Source"><span class="pill2">'+esc(sourceOf(x.entry))+'</span></td>'
+      +'<td class="act"><button class="btn btn-danger-outline btn-sm">Delete</button></td>';
+    tr.querySelector('button').addEventListener('click',function(){
+      askConfirm('Delete this entry?','Delete '+fmtDateIN(d)+' '+(x.entry.slot||'')+' ('+x.entry.A+' \\ '+x.entry.B+' \\ '+x.entry.C+')?','Delete',function(){
+        db.ref('lottery/'+x.key).remove().then(function(){ delete lotteryCache[x.key]; rebuildByISO(); renderRecent(); renderStats(); loadLotHist(); toast('Deleted'); });
+      });
+    });
+    body.appendChild(tr);
+  });
+}
+
+/* ================================================================
+   SATTA — SINGLE + HISTORY
+================================================================ */
+function loadSingleSat(){
+  var d=$('satDate').value; var v=sattaValue(sattaCache[d]);
+  $('satNum').value=(v==null||v==='')?'':pad2(+v);
+  setStatus($('satStatus'), (v==null||v==='')?fmtDateIN(d)+': no Satta saved yet.':fmtDateIN(d)+': current Satta is '+pad2(+v)+'.','info');
+}
+$('satLoadBtn').addEventListener('click',function(){ fetchAll().then(loadSingleSat); });
+$('satDate').addEventListener('change',loadSingleSat);
+$('satRandomBtn').addEventListener('click',function(){ $('satNum').value=pad2(rand19()); });
+$('satNum').addEventListener('input',function(e){ e.target.value=e.target.value.replace(/\D/g,'').slice(0,2); });
+$('satSaveBtn').addEventListener('click',function(){
+  var d=$('satDate').value; var n=Number($('satNum').value);
+  if(!d||!valid19(n)){ setStatus($('satStatus'),'Pick a date and enter a result 01–99.','err'); return; }
+  db.ref('satta/'+d).set(pad2(n)).then(function(){
+    sattaCache[d]=pad2(n); renderStats(); renderSattaHistory(); loadSingleSat();
+    setStatus($('satStatus'),'Saved Satta for '+fmtDateIN(d)+' → '+pad2(n)+'. It shows on the site at 4 PM that day.','ok'); toast('Satta saved');
+  }).catch(function(e){ setStatus($('satStatus'),'Save failed: '+e.message,'err'); });
+});
+$('satDeleteBtn').addEventListener('click',function(){
+  var d=$('satDate').value; var v=sattaValue(sattaCache[d]);
+  if(v==null||v===''){ setStatus($('satStatus'),'Nothing saved for this date.','info'); return; }
+  askConfirm('Delete Satta?','Delete the Satta result for '+fmtDateIN(d)+' ('+pad2(+v)+')?','Delete Satta',function(){
+    db.ref('satta/'+d).remove().then(function(){ delete sattaCache[d]; renderStats(); renderSattaHistory(); loadSingleSat(); toast('Satta deleted'); });
+  });
+});
+function renderSattaHistory(){
+  var body=$('satHistBody'); if(!body) return;
+  var month=$('satMonth').value;
+  var dates=Object.keys(sattaCache).sort().reverse();
+  if(month) dates=dates.filter(function(d){ return d.indexOf(month)===0; });
+  if(!dates.length){ body.innerHTML='<tr><td colspan="3" style="color:var(--muted)">No Satta data'+(month?' for this month':'')+' yet.</td></tr>'; return; }
+  body.innerHTML='';
+  dates.slice(0,120).forEach(function(d){
+    var v=sattaValue(sattaCache[d]);
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td data-l="Date"><b>'+esc(fmtDateIN(d))+'</b> <span class="mini">'+esc(d)+'</span></td>'
+      +'<td data-l="Result"><b>'+(v==null||v===''?'—':pad2(+v))+'</b></td>'
+      +'<td class="act"><button class="btn btn-outline btn-sm" data-e="1">Edit</button> <button class="btn btn-danger-outline btn-sm" data-d="1">Delete</button></td>';
+    tr.querySelector('[data-e]').addEventListener('click',function(){ $('satDate').value=d; loadSingleSat(); window.scrollTo({top:0,behavior:'smooth'}); toast('Loaded above — edit and Save'); });
+    tr.querySelector('[data-d]').addEventListener('click',function(){
+      askConfirm('Delete Satta?','Delete the Satta result for '+fmtDateIN(d)+'?','Delete',function(){
+        db.ref('satta/'+d).remove().then(function(){ delete sattaCache[d]; renderSattaHistory(); renderStats(); toast('Satta deleted'); });
+      });
+    });
+    body.appendChild(tr);
+  });
+}
+$('satMonth').addEventListener('change',renderSattaHistory);
+$('satClearMonthBtn').addEventListener('click',function(){ $('satMonth').value=''; renderSattaHistory(); });
+
+/* ================================================================
+   BACKFILL (OLD DATA)
+================================================================ */
+$('bfBtn').addEventListener('click',function(){
+  var from=$('bfFrom').value,to=$('bfTo').value,doLot=$('bfLot').checked,doSat=$('bfSat').checked;
+  if(!from||!to||from>to){ setStatus($('bfStatus'),'Pick a valid From → To range.','err'); return; }
+  if(!doLot&&!doSat){ setStatus($('bfStatus'),'Tick Lottery and/or Satta first.','err'); return; }
+  var days=datesInRange(from,to);
+  if(days.length>366){ setStatus($('bfStatus'),'Range too long — max 366 days at a time.','err'); return; }
+  askConfirm('Backfill missing draws?','Fill ONLY missing '+(doLot?'Lottery ':'')+(doSat?'Satta ':'')+'draws from '+fmtDateIN(from)+' to '+fmtDateIN(to)+' with random 01–99 numbers? Existing results will not change.','Start backfill',function(){
+    runBackfill(days,doLot,doSat);
+  });
+});
+function runBackfill(days,doLot,doSat){
+  var btn=$('bfBtn'); btn.disabled=true; btn.textContent='Backfilling…';
+  var bar=$('bfProgress'); bar.style.display='block'; var fill=bar.querySelector('i');
+  var nowISO=new Date().toISOString(); var today=istTodayStr(0);
+  var nowIST=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  var lotMade=0,satMade=0,skipped=0,chain=Promise.resolve(),total=days.length,done=0;
+  days.forEach(function(d){
+    chain=chain.then(function(){
+      var jobs=[];
+      if(doLot){
+        slotsForDate(d).forEach(function(s){
+          if(s.dateISO>nowISO) return; // never backfill the future
+          if(byISO[s.dateISO]){ skipped++; return; }
+          var entry={A:rand19(),B:rand19(),C:rand19(),dateISO:s.dateISO,slot:s.slot,backfilled:true,updated:new Date().toISOString(),updated_by:'backfill'};
+          lotteryCache[s.key]=entry;
+          jobs.push(db.ref('lottery/'+s.key).set(entry).then(function(){ lotMade++; }));
+        });
+      }
+      if(doSat){
+        var v=sattaValue(sattaCache[d]);
+        var past4pm = d<today || (d===today && nowIST.getHours()>=16);
+        if((v==null||v==='')&&past4pm){ var val=pad2(rand19()); sattaCache[d]=val; jobs.push(db.ref('satta/'+d).set(val).then(function(){ satMade++; })); }
+      }
+      return Promise.all(jobs).then(function(){
+        done++; fill.style.width=Math.round(done/total*100)+'%';
+        setStatus($('bfStatus'),'Working… '+fmtDateIN(d)+' · Lottery made: '+lotMade+' · Satta made: '+satMade,'info');
+      });
+    });
+  });
+  chain.then(function(){
+    rebuildByISO(); renderStats(); renderRecent(); renderSattaHistory(); loadLotHist();
+    setStatus($('bfStatus'),'Backfill complete! Created '+lotMade+' lottery draw(s) and '+satMade+' Satta result(s). Skipped '+skipped+' already-filled slot(s).','ok');
+    toast('Backfill complete');
+  }).catch(function(e){ setStatus($('bfStatus'),'Backfill error: '+e.message,'err'); })
+  .finally(function(){ btn.disabled=false; btn.textContent='Backfill missing draws in this range'; setTimeout(function(){ bar.style.display='none'; fill.style.width='0%'; },4000); });
+}
+
+/* ================================================================
+   DELETE RANGE + PRUNE
+================================================================ */
+function deleteLotteryInRange(from,to){
+  var keys=Object.keys(lotteryCache).filter(function(k){
+    var e=lotteryCache[k]; if(!e||!e.dateISO) return false;
+    var d=istDateStrOfISO(e.dateISO); return d>=from&&d<=to;
+  });
+  return Promise.all(keys.map(function(k){ return db.ref('lottery/'+k).remove().then(function(){ delete lotteryCache[k]; }); })).then(function(){ return keys.length; });
+}
+function deleteSattaInRange(from,to){
+  var keys=Object.keys(sattaCache).filter(function(d){ return d>=from&&d<=to; });
+  return Promise.all(keys.map(function(d){ return db.ref('satta/'+d).remove().then(function(){ delete sattaCache[d]; }); })).then(function(){ return keys.length; });
+}
+function afterDelete(msg){ rebuildByISO(); renderStats(); renderRecent(); renderSattaHistory(); loadLotHist(); loadAdvanceDay(); setStatus($('delStatus'),msg,'ok'); toast('Delete complete'); }
+$('delRangeLotBtn').addEventListener('click',function(){
+  var f=$('delFrom').value,t=$('delTo').value; if(!f||!t||f>t){ setStatus($('delStatus'),'Pick a valid range.','err'); return; }
+  askConfirm('Delete Lottery in range?','Permanently delete ALL lottery results from '+fmtDateIN(f)+' to '+fmtDateIN(t)+'? This cannot be undone.','Delete Lottery',function(){
+    deleteLotteryInRange(f,t).then(function(n){ afterDelete('Deleted '+n+' lottery entr'+(n===1?'y':'ies')+' in range.'); }).catch(function(e){ setStatus($('delStatus'),'Failed: '+e.message,'err'); });
+  });
+});
+$('delRangeSatBtn').addEventListener('click',function(){
+  var f=$('delFrom').value,t=$('delTo').value; if(!f||!t||f>t){ setStatus($('delStatus'),'Pick a valid range.','err'); return; }
+  askConfirm('Delete Satta in range?','Permanently delete ALL Satta results from '+fmtDateIN(f)+' to '+fmtDateIN(t)+'? This cannot be undone.','Delete Satta',function(){
+    deleteSattaInRange(f,t).then(function(n){ afterDelete('Deleted '+n+' Satta entr'+(n===1?'y':'ies')+' in range.'); }).catch(function(e){ setStatus($('delStatus'),'Failed: '+e.message,'err'); });
+  });
+});
+$('delRangeBothBtn').addEventListener('click',function(){
+  var f=$('delFrom').value,t=$('delTo').value; if(!f||!t||f>t){ setStatus($('delStatus'),'Pick a valid range.','err'); return; }
+  askConfirm('Delete BOTH in range?','Permanently delete ALL Lottery AND Satta results from '+fmtDateIN(f)+' to '+fmtDateIN(t)+'? This cannot be undone.','Delete both',function(){
+    Promise.all([deleteLotteryInRange(f,t),deleteSattaInRange(f,t)]).then(function(r){ afterDelete('Deleted '+r[0]+' lottery and '+r[1]+' Satta entries in range.'); }).catch(function(e){ setStatus($('delStatus'),'Failed: '+e.message,'err'); });
+  });
+});
+$('pruneBtn').addEventListener('click',function(){
+  var cutoff=$('pruneDate').value; if(!cutoff){ setStatus($('pruneStatus'),'Pick a cutoff date.','err'); return; }
+  askConfirm('Prune old data?','Delete ALL Lottery and Satta data BEFORE '+fmtDateIN(cutoff)+'? This cannot be undone.','Prune now',function(){
+    var bar=$('pruneProgress'); bar.style.display='block'; bar.querySelector('i').style.width='40%';
+    Promise.all([deleteLotteryInRange('1970-01-01',prevDay(cutoff)), deleteSattaInRange('1970-01-01',prevDay(cutoff))]).then(function(r){
+      bar.querySelector('i').style.width='100%';
+      rebuildByISO(); renderStats(); renderRecent(); renderSattaHistory();
+      setStatus($('pruneStatus'),'Prune complete! Deleted '+r[0]+' lottery and '+r[1]+' Satta entries before '+fmtDateIN(cutoff)+'.','ok'); toast('Prune complete');
+    }).catch(function(e){ setStatus($('pruneStatus'),'Prune failed: '+e.message,'err'); })
+    .finally(function(){ setTimeout(function(){ bar.style.display='none'; bar.querySelector('i').style.width='0%'; },4000); });
+  });
+});
+function prevDay(dateStr){ var d=new Date(dateStr+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()-1); return d.toISOString().slice(0,10); }
+
+})();
+</script>
+</body>
+</html>
